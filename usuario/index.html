@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Perfil Acadêmico</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">
+    <img src="">
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Trilhas Acadêmicas</a>
+    <a href="#">Sobre</a>
+    <a href="#">Contato</a>
+  </nav>
+
+  <div class="auth">
+    <button class="login">Login</button>
+    <button class="register">Cadastrar</button>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <img src="https://i.pravatar.cc/100" class="avatar">
+    <h3>João Silva</h3>
+    <p>joao@email.com</p>
+
+    <ul>
+      <li class="active">Meu Perfil</li>
+      <li>Minhas Trilhas</li>
+      <li>Configurações</li>
+    </ul>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <main>
+
+    <h1>Perfil Acadêmico</h1>
+
+    <!-- CARD PERFIL -->
+    <section class="card perfil">
+      <div class="perfil-info">
+        <img src="https://i.pravatar.cc/80">
+        <div>
+          <h2>João Silva</h2>
+          <p>Ciência da Computação</p>
+        </div>
+      </div>
+
+      <div class="progresso">
+        <div class="barra">
+          <div class="fill" style="width:60%"></div>
+        </div>
+        <span>60%</span>
+      </div>
+
+      <div class="stats">
+        <div><strong>5</strong><p>Trilhas</p></div>
+        <div><strong>9</strong><p>Disciplinas</p></div>
+        <div><strong>340</strong><p>Horas</p></div>
+      </div>
+    </section>
+
+    <!-- INTERESSES -->
+    <section class="card">
+      <h3>Áreas de Interesse</h3>
+
+      <div class="tags" id="tags">
+        <span>IA <button>x</button></span>
+        <span>Machine Learning <button>x</button></span>
+        <span>Cibersegurança <button>x</button></span>
+      </div>
+
+      <button onclick="addTag()">+ Adicionar</button>
+    </section>
+
+    <!-- TRILHAS -->
+    <section>
+      <h2>Trilhas Recomendadas</h2>
+
+      <div class="cards">
+        <div class="trilha">
+          <h4>Inteligência Artificial</h4>
+          <p>Nível: Intermediário</p>
+          <button>Ver Trilha</button>
+        </div>
+
+        <div class="trilha">
+          <h4>Machine Learning</h4>
+          <p>Nível: Avançado</p>
+          <button>Ver Trilha</button>
+        </div>
+
+        <div class="trilha">
+          <h4>Cibersegurança</h4>
+          <p>Nível: Avançado</p>
+          <button>Ver Trilha</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LATERAL DIREITA -->
+  <aside class="right">
+    <h3>Disciplinas</h3>
+
+    <div class="disciplina">
+      <p>Algoritmos</p>
+      <div class="barra"><div class="fill" style="width:70%"></div></div>
+    </div>
+
+    <div class="disciplina">
+      <p>Redes</p>
+      <div class="barra"><div class="fill" style="width:35%"></div></div>
+    </div>
+
+  </aside>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
