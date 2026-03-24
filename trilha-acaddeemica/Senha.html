@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Recuperar Senha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .box {
+      background: white;
+      padding: 35px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    h2 {
+      text-align: center;
+      color: #166534;
+    }
+
+    p {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      margin-bottom: 10px;
+    }
+
+    input:focus {
+      border-color: #16a34a;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #16a34a;
+      border: none;
+      color: white;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #15803d;
+    }
+
+    .msg {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .success {
+      color: green;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Esqueceu a senha?</h2>
+    <p>Digite seu email para receber instruções</p>
+
+    <input type="email" id="email" placeholder="seuemail@email.com">
+    <button onclick="enviar()">Enviar link</button>
+
+    <div class="msg success" id="sucesso">Link enviado para seu email!</div>
+    <div class="msg error" id="erro">Digite um email válido</div>
+  </div>
+
+  <script>
+    function enviar() {
+      const email = document.getElementById('email').value;
+      const sucesso = document.getElementById('sucesso');
+      const erro = document.getElementById('erro');
+
+      sucesso.style.display = 'none';
+      erro.style.display = 'none';
+
+      if (!email.includes('@')) {
+        erro.style.display = 'block';
+        return;
+      }
+
+      // Simulação (aqui você integraria com backend)
+      sucesso.style.display = 'block';
+    }
+  </script>
+
+</body>
+
+</html>

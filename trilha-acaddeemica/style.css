@@ -1,0 +1,188 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding:40px;
+  background: white;
+  height: 30px;
+}
+
+.logo img {
+  height: 100px;
+  width: auto;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.auth button {
+  padding: 8px 16px;
+  margin-left: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.login {
+  background: #eee;
+}
+
+.register {
+  background: #2e7d32;
+  color: white;
+}
+
+/* HERO */
+.hero {
+  width: 100%;
+  padding: 80px 0;
+
+  background: url("hero.jpeg") no-repeat center;
+  background-size: cover;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* TEXTO */
+.hero-text {
+  max-width: 500px;
+}
+
+.hero-text h1 {
+  font-size: 48px;
+  color: #1a2b49;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.cta {
+  background: #2e7d32;
+  color: white;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* IMAGEM DIREITA */
+.hero-img img {
+  width: 400px;
+}
+
+/* SEARCH */
+.search {
+  display: flex;
+  justify-content: center;
+  margin-top: -30px;
+}
+
+.search input {
+  width: 400px;
+  padding: 14px;
+  border-radius: 12px 0 0 12px;
+  border: 1px solid #ddd;
+}
+
+.search button {
+  padding: 14px 25px;
+  border: none;
+  background: #2e7d32;
+  color: white;
+  border-radius: 0 12px 12px 0;
+}
+
+/* FEATURES */
+.features {
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.features h2 {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.features p {
+  color: #666;
+  margin-bottom: 40px;
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  width: 230px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 80px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 16px;
+}
+
+.card .card4{
+  width: 130px;
+}
+ 
+.cta-final {
+  background: url("fundo.jpeg") no-repeat center;
+  background-size: cover;
+
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.cta-final h2 {
+  font-size: 20px;
+  color: #1a2b49;
+}
+
+.cta-final a {
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: bold;
+}

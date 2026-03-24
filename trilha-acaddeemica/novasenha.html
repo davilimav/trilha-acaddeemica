@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Nova Senha</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      padding: 35px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      color: #166534;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #16a34a;
+      box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+    }
+
+    .toggle {
+      position: absolute;
+      right: 10px;
+      top: 12px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #16a34a;
+    }
+
+    .strength {
+      height: 6px;
+      border-radius: 5px;
+      background: #e5e7eb;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .strength-bar {
+      height: 100%;
+      width: 0%;
+      transition: 0.3s;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #16a34a;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #15803d;
+    }
+
+    .msg {
+      text-align: center;
+      font-size: 13px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .error {
+      color: #dc2626;
+    }
+
+    .success {
+      color: #16a34a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h2>Criar nova senha</h2>
+    <p>Digite e confirme sua nova senha</p>
+
+    <div class="input-group">
+      <input type="password" id="senha" placeholder="Nova senha">
+      <span class="toggle" onclick="toggleSenha('senha')">👁️</span>
+    </div>
+
+    <div class="strength">
+      <div class="strength-bar" id="barra"></div>
+    </div>
+
+    <div class="input-group">
+      <input type="password" id="confirmar" placeholder="Confirmar senha">
+      <span class="toggle" onclick="toggleSenha('confirmar')">👁️</span>
+    </div>
+
+    <button class="btn" onclick="salvar()">Salvar nova senha</button>
+
+    <div class="msg error" id="erro">Senhas não conferem ou são fracas</div>
+    <div class="msg success" id="sucesso">Senha redefinida com sucesso!</div>
+  </div>
+
+  <script>
+    const senhaInput = document.getElementById('senha');
+    const barra = document.getElementById('barra');
+
+    senhaInput.addEventListener('input', () => {
+      const senha = senhaInput.value;
+      let forca = 0;
+
+      if (senha.length >= 6) forca++;
+      if (/[A-Z]/.test(senha)) forca++;
+      if (/[0-9]/.test(senha)) forca++;
+      if (/[^A-Za-z0-9]/.test(senha)) forca++;
+
+      const cores = ['red', 'orange', 'yellow', 'green'];
+      barra.style.width = (forca * 25) + '%';
+      barra.style.background = cores[forca - 1] || 'transparent';
+    });
+
+    function toggleSenha(id) {
+      const campo = document.getElementById(id);
+      campo.type = campo.type === 'password' ? 'text' : 'password';
+    }
+
+    function salvar() {
+      const senha = document.getElementById('senha').value;
+      const confirmar = document.getElementById('confirmar').value;
+
+      const erro = document.getElementById('erro');
+      const sucesso = document.getElementById('sucesso');
+
+      erro.style.display = 'none';
+      sucesso.style.display = 'none';
+
+      if (senha.length < 6 || senha !== confirmar) {
+        erro.style.display = 'block';
+        return;
+      }
+
+      // Aqui você validaria o TOKEN do link (backend)
+      sucesso.style.display = 'block';
+    }
+  </script>
+
+</body>
+
+</html>
